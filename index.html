@@ -601,7 +601,7 @@ async function enablePush(){
     let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});
     await store.setDoc('push/'+S.me,{endpoint:sub.endpoint,ts:Date.now()});await saveCfg();
     await fetch(PUSH+'/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room:ROOM})});
-    ls.set('mr_push_'+S.me,'1');toast('Pranešimai įjungti 🔔');render()
+    ls.set(pushKey(),'1');pushSynced=ROOM+'|'+S.me;toast('Pranešimai įjungti 🔔');render()
   }catch(e){toast('Nepavyko įjungti pranešimų. Bandyk dar kartą.')}}
 const pushKey=()=>'mr_push_'+ROOM+'_'+S.me;let pushSynced='';async function syncPush(){const k=ROOM+'|'+S.me;if(!ROOM||!S.me||S.mode!=='db'||!store||pushSynced===k||!pushSupported()||Notification.permission!=='granted')return;pushSynced=k;try{const reg=SWREG||await navigator.serviceWorker.register('sw.js');const sub=await reg.pushManager.getSubscription();if(!sub){ls.set(pushKey(),null);return render()}await store.setDoc('push/'+S.me,{endpoint:sub.endpoint,ts:Date.now()});await saveCfg();fetch(PUSH+'/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room:ROOM})}).catch(()=>{});if(ls.get(pushKey())!=='1'){ls.set(pushKey(),'1');render()}}catch(e){pushSynced=''}}function renderPush(){const c=$('pushCard');c.replaceChildren();
   const on=pushSupported()&&Notification.permission==='granted'&&ls.get(pushKey())==='1';syncPush();
