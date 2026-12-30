@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#4A1029">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ratas">
+<meta name="apple-mobile-web-app-title" content="Keturiom">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Mudviejų ratas</title>
+<title>Keturiom rankom</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Paytone+One&family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
 :root{
@@ -143,6 +143,26 @@ html,body{overflow-x:hidden;overflow-x:clip}
 #reveal .txt{width:min(440px,100%);display:flex;flex-direction:column;gap:16px;text-align:center}
 #reveal .task{font-size:1.4rem;background:#FFF3E6;color:#3B0D20;border-radius:20px;padding:18px 16px}
 #rvName{font:400 2rem/1.05 var(--fun);margin:0 0 3px}
+/* albumas */
+#albumOv{position:fixed;left:0;right:0;top:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(22px + env(safe-area-inset-top,0px)) 16px 28px}
+.alb{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.alb h1{font-size:2.7rem;text-align:left;text-shadow:none}
+.alb h2{font:400 1.35rem/1.2 var(--fun);margin-top:12px}
+.mem{background:#FFF3E6;color:#3B0D20;border-radius:20px;padding:0 16px 16px;overflow:hidden;display:flex;flex-direction:column;gap:11px;--ink:#3B0D20;--muted:#7C4A59;--line:#D9B9A6;--bg:#fff;--raise:#F6DFCD}
+.memh{display:flex;justify-content:space-between;gap:10px;background:var(--r);color:#2A0815;margin:0 -16px;padding:9px 16px;font-weight:800;font-size:.95rem}
+.memt{margin:0;font-weight:800;font-size:1.08rem;line-height:1.35;overflow-wrap:anywhere}
+.memn{margin:0;overflow-wrap:anywhere}
+.memn b{font-weight:800}
+.mem .btn{align-self:flex-start}
+.mem .btn:not(.primary){background:transparent;box-shadow:none;border:2px solid var(--line);color:var(--ink)}
+/* slaptas klavišas */
+.secret{display:flex;flex-direction:column;gap:12px}
+.mini{position:relative;display:flex;height:112px;background:#1B0C14;padding:0 6px 8px;border-radius:0 0 14px 14px}
+.mini>div{position:relative;display:flex;flex:1}
+.mini .key.w{box-shadow:inset 0 -6px 0 #D5BFAE}.mini .key.b{box-shadow:inset 0 -7px 0 #54354A}
+.mini .key[aria-pressed="true"]{background:#C9A2FF!important}
+.waiting{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border-radius:14px;padding:8px 8px 8px 14px}
+.waiting span{min-width:0;overflow-wrap:anywhere}
 /* in-app games */
 .game{display:flex;flex-direction:column;gap:12px}
 .q{display:flex;flex-direction:column;gap:6px}
@@ -258,7 +278,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 <div class="app">
   <div class="top">
     <div class="hero" id="hero" aria-hidden="true"></div>
-    <h1>Mudviejų ratas</h1>
+    <h1>Keturiom rankom</h1>
     <p class="days" id="days"></p>
     <p class="streak" id="streak"></p>
   </div>
@@ -284,6 +304,18 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   <div id="mineY" hidden></div>
   <div id="theirs"></div>
   <div id="theirsY" hidden></div>
+  <section class="secret" id="secret" hidden>
+    <h2>Slaptas klavišas</h2>
+    <p class="hint" id="secHint"></p>
+    <div id="secList" class="secret"></div>
+    <button class="btn" id="secOpen" type="button" style="justify-content:center">Paslėpti užduotį</button>
+    <form id="secForm" class="secret" hidden>
+      <textarea id="secText" maxlength="220" aria-label="Slapta užduotis" placeholder="Ką antra pusė turės padaryti?"></textarea>
+      <p class="hint">Po kuriuo klavišu paslėpti?</p>
+      <div class="mini"><div id="secKeys" role="group" aria-label="Klavišas slaptai užduočiai"></div></div>
+      <div class="row"><button class="btn primary" id="secSave" type="submit">Paslėpti</button><button class="btn" id="secCancel" type="button">Atšaukti</button></div>
+    </form>
+  </section>
   <div class="block">
     <h2>Ši savaitė</h2>
     <div class="week" id="week"></div>
@@ -304,8 +336,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 </div>
 <nav id="tabs" role="tablist" aria-label="Skyriai">
   <button class="tab" role="tab" id="tabWheel" aria-selected="true" type="button">Pianinas</button>
+  <button class="tab" role="tab" id="tabAlbum" aria-selected="false" type="button">Albumas</button>
   <button class="tab" role="tab" id="tabGames" aria-selected="false" type="button">Žaidimai</button>
 </nav>
+<section id="albumOv" hidden aria-label="Albumas"><div class="alb" id="album"></div></section>
 <section id="gamesOv" hidden aria-label="Žaidimai">
   <div class="ghead"><h2>Žaidimai</h2><button class="btn" id="scoreBtn" type="button">Rezultatai</button></div>
   <div class="gstage" id="gstage">
@@ -378,7 +412,7 @@ let toastT;function toast(t){const b=$('toast');b.textContent=t;b.hidden=false;c
    Turinys – uzduotys.js (užkoduotas). Užduoties id = nuotaika + retumas + eilės numeris, pvz., ka3_07, todėl sąrašus galima tik pildyti gale.
    Nuotaika ir retumas perskaitomi iš taskId, tad Firestore dokumento laukai lieka tokie patys kaip rato laikais. */
 const DROPS=(()=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(window.DROPS||''),c=>c.charCodeAt(0))))}catch(e){return null}})();
-const RAR=[null,{n:'Flirtas',c:'#6FD3FF'},{n:'Įšilimas',c:'#6BE3A4'},{n:'Karšta',c:'#FF9F45'},{n:'Labai karšta',c:'#FF5470'},{n:'Auksas',c:'#FFD23F'}];
+const RAR=[null,{n:'Flirtas',c:'#6FD3FF'},{n:'Įšilimas',c:'#6BE3A4'},{n:'Karšta',c:'#FF9F45'},{n:'Labai karšta',c:'#FF5470'},{n:'Auksas',c:'#FFD23F'},{n:'Slapta užduotis',c:'#C9A2FF'}];
 const CASES=[
  {k:'a',n:'Per atstumą',line:'Kai tarp jūsų telefonas ir keli kilometrai.',cat:'pris',odds:[36,30,20,11,3]},
  {k:'b',n:'Po dvyliktos',line:'Vėlyvam vakarui, čia gerokai karščiau.',cat:'pris',odds:[18,27,28,20,7]},
@@ -387,7 +421,8 @@ const HOT=[.45,.8,1.25,1.8,1.6];
 const oddsFor=(c,black)=>black?c.odds.map((p,i)=>p*HOT[i]):c.odds;
 const caseOf=k=>CASES.find(c=>c.k===k)||CASES[0];
 const parseId=id=>{const m=/^k([abc])([1-5])_\d+$/.exec(String(id));return m?{c:m[1],r:+m[2]}:null};
-const rarOf=d=>{const p=parseId(d.taskId||d.id);return p?p.r:d.special?5:String(d.taskId||d.id).startsWith('n_')?1:2};
+const isSecret=d=>String(d.taskId||d.id).startsWith('sl_');
+const rarOf=d=>{const p=parseId(d.taskId||d.id);return p?p.r:d.special?5:isSecret(d)?6:String(d.taskId||d.id).startsWith('n_')?1:2};
 
 const ITEMS=[
  ['Lūpdažis','<path d="M36 50h24v34H36z" fill="#1B0C14"/><path d="M34 46h28v10H34z" fill="var(--h)"/><path d="M40 46V24l16-10v32z" fill="var(--m)"/><path d="M50 18l6-4v32h-6z" fill="var(--d)"/>'],
@@ -410,8 +445,11 @@ function itemOf(id){const r=seeded('daiktas'+id);return{i:Math.floor(r()*ITEMS.l
 function itemArt(i){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 96 96');s.setAttribute('aria-hidden','true');s.innerHTML=ITEMS[i][1];return s}
 const KEYS=Array.from({length:13},(_,i)=>({i,black:[1,3,6,8,10].includes(i),name:['C','Cis','D','Dis','E','F','Fis','G','Gis','A','Ais','B','C'][i]}));
 const liveLeft=()=>{const from=shift(today(),-6);return Math.max(0,LIVE_PER_WEEK-Object.values(S.spins).filter(s=>s.cat==='gyvai'&&s.day>=from&&s.day<=today()).length)};
+const SECRET_DAYS=7,SECRET_MAX=3;
+const secretsFor=w=>Object.entries(S.custom||{}).filter(([,x])=>x&&x.kind==='slaptas'&&x.to===w&&typeof x.text==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.day||'')).map(([id,x])=>({...x,id})).sort((a,b)=>a.at-b.at);
 let curCase=CASES.some(c=>c.k===ls.get('mr_case'))?ls.get('mr_case'):'a',swapping=false;
-(function buildKeys(){let w=0;$('keys').append(...KEYS.map(k=>{const b=el('button',{class:'key '+(k.black?'b':'w'),type:'button','aria-label':(k.black?'Juodas':'Baltas')+' klavišas '+k.name,style:k.black?`left:${(w*12.5-4).toFixed(2)}%`:null,onclick:()=>spin(k.i)});if(!k.black)w++;return b}))})();
+function buildKeys(box,go){let w=0;box.append(...KEYS.map(k=>{const b=el('button',{class:'key '+(k.black?'b':'w'),type:'button','aria-label':(k.black?'Juodas':'Baltas')+' klavišas '+k.name,style:k.black?`left:${(w*12.5-4).toFixed(2)}%`:null,onclick:()=>go(k.i)});if(!k.black)w++;return b}))}
+buildKeys($('keys'),i=>spin(i));
 const keyEl=i=>$('keys').children[i];
 function lightKey(i,color){[...$('keys').children].forEach(k=>k.classList.remove('on','last'));if(i!=null){const k=keyEl(i);k.style.setProperty('--r',color);k.classList.add('on')}}
 function renderCase(mine,ready){
@@ -421,7 +459,7 @@ function renderCase(mine,ready){
   $('cline').textContent=!DROPS?'Perkrauk puslapį.':gold?'Šiandien sukaktis: kad ir kurį spausi, bus auksas.':c.line;
   const o=gold?[0,0,0,0,100]:c.odds;$('odds').replaceChildren(...o.map((p,i)=>p?el('i',{style:`--r:${RAR[i+1].c};flex:${p}`}):null).filter(Boolean));
   $('odds').setAttribute('aria-label','Tikimybės: '+o.map((p,i)=>p?`${RAR[i+1].n} ${p} %`:'').filter(Boolean).join(', '));
-  $('oddsnote').textContent=gold?'Tokia diena būna kartą per mėnesį.':'Nuo flirto iki aukso. Juodi klavišai karštesni.';
+  $('oddsnote').textContent=gold?'Tokia diena būna kartą per mėnesį.':secretsFor(S.me).length?`${nameOf(other())||'Antra pusė'} po vienu klavišu paslėpė slaptą užduotį.`:'Nuo flirto iki aukso. Juodi klavišai karštesni.';
   $('keep').hidden=!swapping;[...$('keys').children].forEach(b=>b.disabled=!DROPS);
   $('picks').replaceChildren(...CASES.map(k=>{const off=k.k==='c'&&!left;return el('button',{class:'mood',type:'button','aria-pressed':String(k.k===curCase),disabled:off,onclick:()=>{curCase=k.k;ls.set('mr_case',k.k);render()}},off?'Šią savaitę jau du':k.n)}))}
 let audio=null;const soundOn=()=>true;
@@ -431,7 +469,7 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* Pianino nata: keli gęstantys obertonai. n – pustoniai nuo C4. */
 function note(n,vol,t0){const f=261.63*Math.pow(2,n/12),v=vol||.22,t=t0||0;[[1,1,1.5],[2,.42,1],[3,.2,.65],[4,.09,.4]].forEach(([m,g,d])=>tone(f*m,t,d,v*g,m===1?'triangle':'sine'))}
-const CHORD=[null,[0,4,7],[0,4,7,12],[0,3,7,10,14],[0,3,7,12,15,19],[0,4,7,11,14,19,24]];
+const CHORD=[null,[0,4,7],[0,4,7,12],[0,3,7,10,14],[0,3,7,12,15,19],[0,4,7,11,14,19,24],[0,3,7,11,14,19]];
 function rollRar(odds){let x=Math.random()*odds.reduce((a,b)=>a+b,0);for(let i=0;i<odds.length;i++){x-=odds[i];if(x<0)return i+1}return 1}
 /* Pačių sukurtos minorinio valso frazės: [pustoniai nuo paspausto klavišo, trukmė dalimis]; bosas – po natą kiekvienam taktui. */
 const TUNES=[
@@ -457,7 +495,7 @@ function burst(kind,color){if(reduced)return;const c=$('confetti'),r=c.getBoundi
   let f=0;(function step(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=kind==='hearts'?.12:.22;p.r+=kind==='hearts'?.03:.2;x.save();x.translate(p.x,p.y);x.rotate(kind==='hearts'?Math.sin(p.r)*.4:p.r);x.globalAlpha=Math.max(0,1-f/80);x.fillStyle=p.c;if(kind==='hearts')heart(p.s);else x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});
     if(++f<80)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
 const hearts=()=>burst('hearts');
-const isDrop=d=>!!parseId(d.taskId)||!!d.special||String(d.taskId).startsWith('n_');
+const isDrop=d=>!!parseId(d.taskId)||isSecret(d)||!!d.special||String(d.taskId).startsWith('n_');
 const catLabel=d=>d.special?`${RAR[5].n}, ${d.special}`:String(d.taskId||d.id).startsWith('n_')?'Aktualija':RAR[rarOf(d)].n;
 function showReveal(t){const r=rarOf(t),it=itemOf(t.id),rv=$('reveal');rv.style.cssText=itemVars(r);$('rvArt').replaceChildren(itemArt(it.i));$('rvName').textContent=`„${it.name}“`;$('rvCat').textContent=catLabel(t);$('rvText').textContent=t.text;rv.hidden=false;rv.scrollTop=0;
   if(r>=4)burst('','#fff');setTimeout(()=>$('rvOk').focus({preventScroll:true}),400)}
@@ -558,11 +596,12 @@ function allNews(){return[...S.newsFile,...S.newsDb].filter(n=>n&&typeof n.id===
 const sawMilestone=()=>{const s=S.spins[today()+'_'+S.me];return!!s&&(String(s.taskId).startsWith('sk_')||(s.skipped||[]).some(k=>String(k).startsWith('sk_')))};
 function dropTask(id){const p=parseId(id);const v=p&&DROPS&&DROPS[p.c]&&DROPS[p.c][p.r]?DROPS[p.c][p.r][+String(id).split('_')[1]-1]:null;return v}
 /* Kas kada jau iškrito (abiem kartu). Ta pati užduotis negrįžta, kol toje nuotaikoje yra dar nematytų; pritrūkus imama seniausiai matyta. */
-function pick(c,extra,odds){const t=today(),seen=new Map();
+function pick(c,extra,odds,key){const t=today(),seen=new Map();
   const mark=(id,day)=>{if(id&&!(seen.get(id)>day))seen.set(id,day)};
   for(const k in S.spins){const s=S.spins[k];mark(s.taskId,s.day);(s.skipped||[]).forEach(x=>mark(x,s.day))}
   extra.forEach(x=>mark(x,t));
   const ms=milestone(t);if(ms&&!sawMilestone()){const L=DROPS.sk;let k=0;for(let d=START;d<t;d=shift(d,1))if(milestone(d))k++;const i=(k*2+(S.me==='a'?0:1))%L.length;return{id:'sk_'+t,cat:'pris',text:L[i],special:ms}}
+  const sec=secretsFor(S.me).filter(x=>!seen.has('sl_'+x.id)&&(x.key===key||dayDiff(x.day,t)>=SECRET_DAYS))[0];if(sec)return{id:'sl_'+sec.id,cat:'pris',text:sec.text}
   const news=allNews().filter(n=>n.date>=shift(t,-2)&&n.date<=t&&!seen.has('n_'+n.id));
   if(c.k==='a'&&news.length&&Math.random()<.5){const n=news[0];return{id:'n_'+n.id,cat:'akt',text:n.task.slice(0,220),url:n.url,title:String(n.title||'').slice(0,120)}}
   const list=r=>(DROPS[c.k][r]||[]).map((v,i)=>v&&{id:`k${c.k}${r}_${String(i+1).padStart(2,'0')}`,cat:c.cat,text:typeof v==='string'?v:'Tas pats klausimas abiem: „'+v[1]+'“'}).filter(Boolean);
@@ -596,7 +635,7 @@ async function spin(key){
   if(cur&&(!swapping||cur.rerolled||cur.status==='done'))return;
   const c=caseOf(curCase);if(c.k==='c'&&!liveLeft())return render();
   busy=true;$('keep').hidden=true;$('picks').querySelectorAll('button').forEach(b=>b.disabled=true);$('cname').textContent='Klausyk…';$('cline').textContent=c.n;
-  const t=pick(c,cur?[cur.taskId]:[],oddsFor(c,KEYS[key].black));
+  const t=pick(c,cur?[cur.taskId]:[],oddsFor(c,KEYS[key].black),key);
   const doc={day,slot:S.me,taskId:t.id,cat:t.cat,text:t.text,status:'open',ts:Date.now(),rerolled:!!cur,skipped:cur?[cur.taskId]:[],...(t.url?{url:t.url,title:t.title}:{}),...(t.special?{special:t.special}:{})};
   // Įrašom iškart: užvėrus programėlę animacijos metu, kita užduotis nebeiškris.
   const saved=Promise.resolve().then(()=>store.putSpin(id,doc)).then(()=>'ok',()=>'err');
@@ -606,7 +645,8 @@ async function spin(key){
   if(res==='err'){if(cur)S.spins={...S.spins,[id]:cur};else{const n={...S.spins};delete n[id];S.spins=n}toast('Nepavyko išsaugoti. Pabandyk dar kartą.');return render()}
   S.spins={...S.spins,[id]:{...doc,...(S.spins[id]&&S.spins[id].taskId===doc.taskId?S.spins[id]:{})}};
   if(res==='slow')toast('Silpnas ryšys. Išsisaugos, kai jis grįš.');
-  showReveal(t);notify(other(),`${nameOf(S.me)} paspaudė klavišą`,`${c.n}: ${catLabel(t).toLowerCase()}.`+(cur?' Pirmą užduotį iškeitė.':''));
+  if(isSecret(t))saved.then(r=>{if(r==='ok')return store.delTask(t.id.slice(3))}).catch(()=>{});
+  showReveal(t);notify(other(),isSecret(t)?`${nameOf(S.me)} rado tavo slaptą klavišą`:`${nameOf(S.me)} paspaudė klavišą`,isSecret(t)?'Tavo užduotis pasiekė tikslą.':`${c.n}: ${catLabel(t).toLowerCase()}.`+(cur?' Pirmą užduotį iškeitė.':''));
   render()}
 async function patch(id,p,msg){try{await store.patchSpin(id,p);S.spins={...S.spins,[id]:{...S.spins[id],...p}};if(msg)toast(msg);render()}catch(e){toast('Nepavyko išsaugoti.');throw e}}
 async function claim(slot,name){name=name.trim().slice(0,20);if(!name)return toast('Įrašyk savo vardą.');
@@ -696,8 +736,49 @@ function theirCard(ps,day){
   else th.append(el('p',{class:'state ok'},'Sako, kad atliko.'),el('div',{class:'row'},el('button',{class:'btn primary',type:'button',onclick:()=>patch(pid,{heart:true}).then(()=>{hearts();notify(o,`${nameOf(S.me)} patvirtino ♥`,'Užduotis užskaityta.')}).catch(()=>{})},'Patvirtinti ♥')));
   return th}
 
+/* ---------- slaptas klavišas: užduotis partneriui, paslėpta po vienu klavišu (kolekcija „tasks“, kind:'slaptas') ---------- */
+let secKey=null;
+buildKeys($('secKeys'),i=>{secKey=i;note(i,.18);[...$('secKeys').children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))});
+function secClose(){$('secForm').hidden=true;$('secText').value='';secKey=null;[...$('secKeys').children].forEach(b=>b.setAttribute('aria-pressed','false'));renderSecret()}
+function renderSecret(){
+  const me=S.me,on=nameOf(other())||'Antra pusė',box=$('secret');box.hidden=!me||!S.pl||!nameOf(other());if(box.hidden)return;
+  const mine=secretsFor(other()),full=mine.length>=SECRET_MAX,open=!$('secForm').hidden;
+  $('secHint').textContent=`Sugalvok užduotį ir paslėpk ją po klavišu. ${on} ją gaus tik jį paspaudus. Jei per ${SECRET_DAYS} dienas neras, tiks bet kuris klavišas.`;
+  $('secOpen').hidden=open||full;
+  $('secList').replaceChildren(...mine.map(x=>el('div',{class:'waiting'},el('span',null,`${KEYS[x.key]?KEYS[x.key].name:'?'}: ${x.text}`),el('button',{class:'btn',type:'button',onclick:async()=>{try{await store.delTask(x.id);const n={...S.custom};delete n[x.id];S.custom=n;toast('Slapta užduotis atšaukta.');render()}catch(e){toast('Nepavyko atšaukti.')}}},'Atšaukti'))))}
+$('secOpen').onclick=()=>{$('secForm').hidden=false;renderSecret();$('secText').focus()};$('secCancel').onclick=secClose;
+$('secForm').addEventListener('submit',async e=>{e.preventDefault();const text=$('secText').value.trim().slice(0,220);if(!text)return toast('Parašyk užduotį.');if(secKey==null)return toast('Išsirink klavišą.');
+  const b=$('secSave');if(b.disabled)return;b.disabled=true;const d={kind:'slaptas',from:S.me,to:other(),key:secKey,text,day:today(),at:Date.now()};
+  try{const id=await store.addTask(d);S.custom={...S.custom,[id]:d};document.activeElement&&document.activeElement.blur();secClose();render();toast('Paslėpta.');notify(other(),`${nameOf(S.me)} paslėpė tau slaptą klavišą`,'Kuris jis, sužinosi tik paspaudus.')}catch(e){toast('Nepavyko paslėpti. Pabandyk dar kartą.')}
+  b.disabled=false});
+
+/* ---------- albumas: visos atliktos užduotys su atsakymais ir prierašais ---------- */
+let albMax=40,albEdit=null;const MON=['sausis','vasaris','kovas','balandis','gegužė','birželis','liepa','rugpjūtis','rugsėjis','spalis','lapkritis','gruodis'],MONK=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+function memCard(id,d){
+  const w=id.slice(11),g=gameOf(d),me=S.me,mineKey=me==='a'?'noteA':'noteB',same=Array.isArray(dropTask(d.taskId)),r=rarOf(d);
+  const n=el('article',{class:'mem',style:`--r:${isDrop(d)?RAR[r].c:'#E2C6AE'}`},el('div',{class:'memh'},el('span',null,`${nameOf(w)||'?'}, ${MONK[+d.day.slice(5,7)-1]} ${+d.day.slice(8)} d.`),el('span',null,(isDrop(d)?catLabel(d):'Iš rato')+(d.heart?' ♥':''))));
+  if(!same)n.append(el('p',{class:'memt'},String(d.text||'')));
+  if(g==='same'&&d.same)n.append(d.sameB?sameView(d,w):el('p',{class:'state'},'Atsakymai atsivers, kai atsakysit abu.'));
+  else if(g==='quiz'&&d.quiz&&d.guess)n.append(quizResult(d,w));
+  else if(g==='map'&&d.map)n.append(mapResult(d,w));
+  else if(g==='draw'&&d.draw&&(w===me||d.drawGuess))n.append(drawResult(d,w));
+  else if(d.score)n.append(el('p',{class:'state'},`${nameOf(w)}: ${Number(d.score)} ms.`+(d.rival?` ${nameOf(w==='a'?'b':'a')}: ${Number(d.rival)} ms.`:'')));
+  [['a','noteA'],['b','noteB']].forEach(([s,k])=>{if(d[k]&&!(albEdit===id&&s===me))n.append(el('p',{class:'memn'},el('b',null,(nameOf(s)||'?')+': '),String(d[k])))});
+  if(albEdit===id){const ta=el('textarea',{id:'albNote',maxlength:'300','aria-label':'Prierašas',placeholder:'Kaip viskas buvo?'});ta.value=d[mineKey]||'';let b;
+    b=el('button',{class:'btn primary',type:'button',onclick:async()=>{b.disabled=true;try{await store.patchSpin(id,{[mineKey]:ta.value.trim().slice(0,300)});S.spins={...S.spins,[id]:{...S.spins[id],[mineKey]:ta.value.trim().slice(0,300)}};albEdit=null;toast('Prierašas išsaugotas.');renderAlbum()}catch(e){b.disabled=false;toast('Nepavyko išsaugoti.')}}},'Išsaugoti');
+    n.append(ta,el('div',{class:'row'},b,el('button',{class:'btn',type:'button',onclick:()=>{albEdit=null;renderAlbum()}},'Atšaukti')))}
+  else if(me)n.append(el('button',{class:'btn',type:'button',onclick:()=>{albEdit=id;renderAlbum();$('albNote').focus()}},d[mineKey]?'Keisti prierašą':'Prirašyti, kaip buvo'));
+  return n}
+function renderAlbum(){
+  if($('albumOv').hidden)return;const box=$('album'),list=Object.entries(S.spins).filter(([k,d])=>/^\d{4}-\d\d-\d\d_[ab]$/.test(k)&&d.status==='done').sort((x,y)=>x[0]<y[0]?1:-1);
+  box.replaceChildren(el('h1',null,'Albumas'));
+  if(!S.me||!list.length){box.append(el('p',{class:'hint'},!S.me?'Pirmiausia skirtuke „Pianinas“ pasirink, kas tu esi.':'Čia atsiras kiekviena atlikta užduotis. Paspausk klavišą ir atlik pirmąją.'));return}
+  box.append(el('p',{class:'hint'},`Kartu atlikta: ${list.length}. Prie bet kurios gali prirašyti, kaip viskas buvo.`));let mon='';
+  list.slice(0,albMax).forEach(([k,d])=>{const m=k.slice(0,7);if(m!==mon){mon=m;box.append(el('h2',null,cap(MON[+m.slice(5)-1])+' '+m.slice(0,4)))}box.append(memCard(k,d))});
+  if(list.length>albMax)box.append(el('button',{class:'btn',type:'button',style:'justify-content:center',onclick:()=>{albMax+=40;renderAlbum()}},'Rodyti senesnius'))}
+
 /* Kai kas nors rašo tekstą, iš serverio atėję pakeitimai palaukia, kad nedingtų klaviatūra. */
-let lateRender=false;const typing=()=>{const a=document.activeElement;return!!a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!!a.closest('.app')};
+let lateRender=false;const typing=()=>{const a=document.activeElement;return!!a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!!a.closest('.app,#albumOv')};
 function softRender(){if(typing()){lateRender=true;return}render()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(lateRender&&!typing()){lateRender=false;render()}},400));
 /* Per naktį atidaryta programėlė pati persijungia į naują dieną. */
@@ -742,11 +823,12 @@ function render(){
   put($('mineY'),ready&&my&&my.status!=='done'?mineCard(my,y):null);
   put($('theirs'),ready&&me?(ps?theirCard(ps,t):el('div',{class:'block'},el('h2',null,nameOf(o)||'Antra pusė'),el('p',{class:'state'},nameOf(o)?'Šiandien klavišo dar nespaudė.':'Dar neprisijungė. Nusiųsk šio puslapio nuorodą.'))):null);
   put($('theirsY'),ready&&py&&(py.status!=='done'||!py.heart||owesReply(py))?theirCard(py,y):null);
+  renderSecret();renderAlbum();
   // stats
   const done=Object.values(S.spins).filter(s=>s.status==='done').length;
   $('streak').replaceChildren(...(st.cur?[el('b',{class:'num'},String(st.cur)),` ${dien(st.cur)} iš eilės`]:['Serijos kol kas nėra.']));$('sCur').textContent=st.cur;$('sBest').textContent=st.best;$('sDone').textContent=done;
-  const cnt=[0,0,0,0,0,0];Object.values(S.spins).forEach(s=>{if(s.status==='done'&&isDrop(s))cnt[rarOf(s)]++});
-  $('inv').replaceChildren(...RAR.slice(1).map((r,i)=>el('div',{style:`--r:${r.c}`},el('b',null,String(cnt[i+1])),el('span',null,r.n))));
+  const cnt=[0,0,0,0,0,0,0];Object.values(S.spins).forEach(s=>{if(s.status==='done'&&isDrop(s))cnt[rarOf(s)]++});
+  $('inv').replaceChildren(...RAR.slice(1,6).map((r,i)=>el('div',{style:`--r:${r.c}`},el('b',null,String(cnt[i+1])),el('span',null,r.n))));
   {const nx=MILES.find(n=>st.best<n);$('miles').textContent=nx?`Kita serijos riba: ${nx} ${dien(nx)}.`:'Visos serijos ribos pasiektos.'}
   const ft=$('foot');ft.replaceChildren();if(me&&ready)ft.append('Žaidi kaip '+nameOf(me)+'. ',el('button',{type:'button',onclick:()=>{S.me=null;ls.set('mr_me',null);render()}},'Tai ne aš'));
 }
@@ -766,7 +848,7 @@ function dbStore(db){
   const map=snap=>{const o={};snap.docs.forEach(d=>{o[d.id]=d.data()});return o};
   db.doc('game/players').onSnapshot(s=>{ok(s);S.pl=true;S.players=s.exists?s.data():{};softRender()},fail);
   db.collection('spins').orderBy('day','desc').limit(2000).onSnapshot(s=>{ok(s);if(busy)lateSpins=map(s);else{S.spins=map(s);softRender()}},fail);
-  db.collection('tasks').onSnapshot(s=>{ok(s);S.custom=map(s)},fail);
+  db.collection('tasks').onSnapshot(s=>{ok(s);S.custom=map(s);softRender()},fail);
   db.collection('photos').onSnapshot(s=>{S.photos=map(s);renderPhotos()},()=>{});
   db.collection('scores').onSnapshot(s=>{S.scores=map(s);renderGames()},()=>{});
   db.collection('drawings').onSnapshot(s=>{S.drawings=map(s);renderGames()},()=>{});
@@ -824,10 +906,11 @@ function renderGames(){
   $('gdots').replaceChildren(...gOrder.map((_,i)=>el('i',{class:i===gIdx?'on':''})));
   const b=$('gplay');b.textContent=label;b.onclick=()=>d.id==='draw'?dOpen():pOpen(d.id)}
 function showTab(which){
-  const g=which==='games';$('gamesOv').hidden=!g;
-  $('tabWheel').setAttribute('aria-selected',String(!g));$('tabGames').setAttribute('aria-selected',String(g));
-  if(g){if(!gOrder.length)gOrder=gShuffle(-1);renderGames()}else{$('scoreOv').hidden=true}}
-$('tabWheel').onclick=()=>showTab('wheel');$('tabGames').onclick=()=>showTab('games');$('gnext').onclick=()=>gGo(1);
+  const g=which==='games',al=which==='album';$('gamesOv').hidden=!g;$('albumOv').hidden=!al;
+  [['tabWheel',!g&&!al],['tabAlbum',al],['tabGames',g]].forEach(([k,on])=>$(k).setAttribute('aria-selected',String(on)));
+  if(g){if(!gOrder.length)gOrder=gShuffle(-1);renderGames()}else $('scoreOv').hidden=true;
+  if(al){albEdit=null;renderAlbum();$('albumOv').scrollTop=0}}
+$('tabWheel').onclick=()=>showTab('wheel');$('tabGames').onclick=()=>showTab('games');$('tabAlbum').onclick=()=>showTab('album');$('gnext').onclick=()=>gGo(1);
 $('scoreBtn').onclick=()=>{$('scoreOv').hidden=false;renderScore()};$('scoreBack').onclick=()=>{$('scoreOv').hidden=true};
 $('psnd').onclick=()=>{ls.set('mr_sfx',sfxOn()?'0':'1');sndLabel()};$('phap').onclick=()=>{ls.set('mr_hap',hapOn()?'0':'1');sndLabel();hap(20)};
 (function(){const st=$('gamesOv');let y0=null;

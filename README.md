@@ -1,4 +1,6 @@
-# Mudviejų ratas
+# Keturiom rankom
+
+(anksčiau „Mudviejų ratas“)
 
 Pianinas dviem: kasdien paspaudi klavišą ir gauni užduotį. Dar yra mažų žaidimų. Statinis puslapis (GitHub Pages) + Firebase Firestore (projektas `mudvieju-ratas`).
 

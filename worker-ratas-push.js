@@ -1,4 +1,4 @@
-// Mudviejų ratas — pranešimų siuntėjas (Cloudflare Worker, nemokamas planas).
+// Keturiom rankom — pranešimų siuntėjas (Cloudflare Worker, nemokamas planas).
 // Reikia: KV binding pavadinimu KV; cron trigeris "0 * * * *" (kas valandą; priminimas siunčiamas 19:00 Vilniaus laiku).
 // Jokių slaptų raktų įvesti nereikia: VAPID raktų pora sugeneruojama pirmą kartą ir laikoma KV.
 const FS = 'https://firestore.googleapis.com/v1/projects/mudvieju-ratas/databases/(default)/documents';
@@ -79,8 +79,8 @@ export default {
         const p = players.fields && players.fields[slot] && players.fields[slot].mapValue; if (!p) continue;
         const spin = await fsGet(`rooms/${room}/spins/${today}_${slot}`);
         const done = spin && spin.fields && spin.fields.status && spin.fields.status.stringValue === 'done';
-        if (!spin) await send(env, room, slot, 'Ratas laukia 🎡', 'Šiandien dar nesukai. Neprarask serijos 🔥');
-        else if (!done) await send(env, room, slot, 'Užduotis dar laukia 💌', clip(str(spin, 'text'), 140));
+        if (!spin) await send(env, room, slot, 'Pianinas laukia', 'Šiandien dar nepaspaudei klavišo. Neprarask serijos.');
+        else if (!done) await send(env, room, slot, 'Užduotis dar laukia', clip(str(spin, 'text'), 140));
       }
     }
   }
