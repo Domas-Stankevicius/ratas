@@ -724,11 +724,15 @@ const GW=360,GH=600,GC={love:'#FF5C8A',sea:'#3CC2BE',seaD:'#2E9C98',sun:'#F6BE4F
 const GDEFS=[
  {id:'flappy',name:'Skrendanti širdis',line:'Tikras Flappy, tik vietoj paukščio – širdis.',unit:'praskrista vamzdžių'},
  {id:'dash',name:'Šiauliai → Telšiai',line:'Geometry Dash kelionė per 70 km spyglių.',unit:'% kelio'},
+ {id:'dash_sv',name:'Šiauliai → Vilnius',line:'215 km. Sunkus lygis, atsarginių gyvybių nėra.',unit:'% kelio'},
+ {id:'dash_tv',name:'Telšiai → Vilnius',line:'285 km. Sunkiausias lygis. Įveikiamas, bet neprižadam.',unit:'% kelio'},
  {id:'draw',name:'Piešk ir spėk',line:'Nupiešk žodį – antra pusė spės.',unit:'❤️ taškai'},
  {id:'rush',name:'Širdelių lietus',line:'Pagauk širdeles, kol jos neišblėso.',unit:'pagauta'}];
 const GART={
 flappy:'<svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" rx="28" fill="#4EC0CA"/><path d="M40 60c-6-4-10-8-10-12 0-4 3-7 7-7 3 0 5 1 6 3 1-2 3-3 6-3 4 0 7 3 7 7 0 4-4 8-10 12l-3 2z" fill="#fff" opacity=".85"/><path d="M170 40c-4-3-7-5-7-8 0-3 2-5 5-5 2 0 3 1 4 2 1-1 2-2 4-2 3 0 5 2 5 5 0 3-3 5-7 8l-2 1z" fill="#fff" opacity=".85"/><rect x="146" y="0" width="46" height="80" fill="#73BF2E" stroke="#543847" stroke-width="3"/><rect x="140" y="70" width="58" height="22" fill="#73BF2E" stroke="#543847" stroke-width="3"/><rect x="146" y="160" width="46" height="50" fill="#73BF2E" stroke="#543847" stroke-width="3"/><rect x="140" y="150" width="58" height="22" fill="#73BF2E" stroke="#543847" stroke-width="3"/><rect x="0" y="208" width="240" height="32" fill="#DED895"/><rect x="0" y="204" width="240" height="8" fill="#73BF2E" stroke="#543847" stroke-width="2"/><g class="g-bob"><path d="M86 136c-18-12-30-24-30-38 0-12 9-20 20-20 8 0 14 4 18 11 4-7 10-11 18-11 11 0 20 8 20 20 0 14-12 26-30 38l-8 5z" fill="#FF5C8A" stroke="#543847" stroke-width="3"/><circle cx="104" cy="96" r="6" fill="#fff" stroke="#543847" stroke-width="2"/><circle cx="106" cy="96" r="2.5" fill="#24070F"/><ellipse cx="72" cy="106" rx="11" ry="7" fill="#FFF4F7" stroke="#543847" stroke-width="2"/></g></svg>',
 dash:'<svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" rx="28" fill="#2E5BFF"/><rect x="30" y="40" width="60" height="60" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><rect x="150" y="70" width="70" height="70" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><rect x="0" y="190" width="240" height="50" fill="#1A3399"/><line x1="0" y1="190" x2="240" y2="190" stroke="#fff" stroke-width="3"/><g class="g-slide"><path d="M150 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M178 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M270 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/></g><g class="g-hop"><rect x="60" y="152" width="38" height="38" fill="#FF5C8A" stroke="#24070F" stroke-width="3"/><rect x="66" y="158" width="26" height="26" fill="none" stroke="#FFB3C8" stroke-width="2"/><rect x="70" y="164" width="5" height="5" fill="#24070F"/><rect x="83" y="164" width="5" height="5" fill="#24070F"/></g></svg>',
+dash_sv:'<svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" rx="28" fill="#1467AA"/><path d="M128 190v-24l22-22h50l22 22v24z" fill="#0B3E68"/><path d="M154 146V78h6v-9h8v9h7v-9h8v9h7v68z" fill="#F4EBEF"/><path d="M172 69V38" stroke="#F4EBEF" stroke-width="3"/><path d="M173 38h24v5h-24z" fill="#F6BE4F"/><path d="M173 43h24v5h-24z" fill="#3E9B5F"/><path d="M173 48h24v5h-24z" fill="#D8344A"/><rect x="167" y="92" width="10" height="16" rx="5" fill="#1467AA"/><rect x="167" y="120" width="10" height="16" rx="5" fill="#1467AA"/><rect x="0" y="190" width="240" height="50" fill="#0B3E68"/><path d="M0 190h240" stroke="#fff" stroke-width="3"/><g class="g-slide"><path d="M150 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M178 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M270 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/></g><g class="g-hop"><rect x="40" y="152" width="38" height="38" fill="#FF5C8A" stroke="#24070F" stroke-width="3"/><rect x="46" y="158" width="26" height="26" fill="none" stroke="#FFB3C8" stroke-width="2"/><rect x="50" y="164" width="5" height="5" fill="#24070F"/><rect x="63" y="164" width="5" height="5" fill="#24070F"/></g></svg>',
+dash_tv:'<svg viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" rx="28" fill="#7A1838"/><path d="M128 190v-24l22-22h50l22 22v24z" fill="#3E0B1C"/><path d="M154 146V78h6v-9h8v9h7v-9h8v9h7v68z" fill="#F4EBEF"/><path d="M172 69V38" stroke="#F4EBEF" stroke-width="3"/><path d="M173 38h24v5h-24z" fill="#F6BE4F"/><path d="M173 43h24v5h-24z" fill="#3E9B5F"/><path d="M173 48h24v5h-24z" fill="#D8344A"/><rect x="167" y="92" width="10" height="16" rx="5" fill="#7A1838"/><rect x="167" y="120" width="10" height="16" rx="5" fill="#7A1838"/><rect x="0" y="190" width="240" height="50" fill="#3E0B1C"/><path d="M0 190h240" stroke="#fff" stroke-width="3"/><g class="g-slide"><path d="M122 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M150 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M178 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M270 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/><path d="M298 190l14-30 14 30z" fill="#111" stroke="#fff" stroke-width="2"/></g><g class="g-hop"><rect x="40" y="152" width="38" height="38" fill="#FF5C8A" stroke="#24070F" stroke-width="3"/><rect x="46" y="158" width="26" height="26" fill="none" stroke="#FFB3C8" stroke-width="2"/><rect x="50" y="164" width="5" height="5" fill="#24070F"/><rect x="63" y="164" width="5" height="5" fill="#24070F"/></g></svg>',
 draw:'<svg viewBox="0 0 240 240" aria-hidden="true"><rect x="30" y="30" width="180" height="160" rx="14" fill="#FFFDF8"/><path class="g-draw" d="M62 160V112l58-44 58 44v48zM104 160v-30h32v30" fill="none" stroke="#FF5C8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(60 204)"><rect width="22" height="22" rx="5" fill="#F6BE4F"/><rect x="26" width="22" height="22" rx="5" fill="#F6BE4F"/><rect x="52" width="22" height="22" rx="5" fill="#F6BE4F"/><rect x="78" width="22" height="22" rx="5" fill="#F6BE4F"/><rect x="104" width="22" height="22" rx="5" fill="#F6BE4F"/></g></svg>',
 rush:'<svg viewBox="0 0 240 240" aria-hidden="true"><path class="g-pulse" d="M80 100c-14-9-22-18-22-28 0-9 7-15 15-15 6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 6 15 15 0 10-8 19-22 28l-6 4z" fill="#FF5C8A"/><path class="g-pulse2" d="M170 150c-10-6-16-13-16-20 0-7 5-11 11-11 4 0 7 2 9 6 2-4 5-6 9-6 6 0 11 4 11 11 0 7-6 14-16 20l-4 3z" fill="#F6BE4F"/><path class="g-pulse3" d="M70 190c-8-5-12-10-12-16 0-5 4-9 9-9 3 0 6 2 7 5 1-3 4-5 7-5 5 0 9 4 9 9 0 6-4 11-12 16l-4 2z" fill="#9C8CFF"/></svg>'};
 S.scores={};try{S.scores=JSON.parse(ls.get('mr_scores')||'{}')||{}}catch(e){S.scores={}}
@@ -901,9 +905,9 @@ GFACT.flappy=()=>{
     if(r.theirs>0){c.font='800 15px Nunito,system-ui,sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText(`${nameOf(other())||'Antra pusė'}: ${r.theirs}`,GW/2,362)}}
   return g};
 
-/* 2. Šiauliai → Telšiai – kuo artimiau Geometry Dash */
-const DB=28,DGY=430,DSP=4.8,DG=.86,DJV=10.3,DPV=14.6,DPX=84;
-const DLEVEL=(()=>{const L=[],add=(t,x,y=0)=>L.push({t,x,y}),Sp=(a,b,y=0)=>{for(let x=a;x<=b;x++)add('s',x,y)},Bk=(a,b,y=0)=>{for(let x=a;x<=b;x++)add('b',x,y)};
+/* 2. Kelionės – kuo artimiau Geometry Dash. Lygio objektai: s spyglys, c kabantis spyglys, b blokas, p spyruoklė, o orbas, h širdelė, v greičio vartai */
+const DB=28,DGY=430,DG=.86,DJV=10.3,DPV=14.6,DPX=84;
+const DLEVELS={dash:(()=>{const L=[],add=(t,x,y=0)=>L.push({t,x,y}),Sp=(a,b,y=0)=>{for(let x=a;x<=b;x++)add('s',x,y)},Bk=(a,b,y=0)=>{for(let x=a;x<=b;x++)add('b',x,y)};
   Sp(12,12);Sp(20,20);Sp(28,29);Sp(37,38);
   Bk(46,49);Sp(50,51);
   add('p',58);Sp(60,62);
@@ -915,49 +919,57 @@ const DLEVEL=(()=>{const L=[],add=(t,x,y=0)=>L.push({t,x,y}),Sp=(a,b,y=0)=>{for(
   add('p',152);Bk(156,160,3);Sp(155,162);add('h',158,5.6);
   Sp(172,179);add('o',173,1.8);add('o',176,1.8);
   Sp(190,190);Sp(194,194);Sp(198,199);Sp(204,205);
-  L.forEach((o,i)=>o.i=i);return{objs:L.sort((a,b)=>a.x-b.x),end:214}})();
-function dashInit(){return{x:0,y:DGY-DB,vy:0,ground:true,rot:0,buf:0,f:0,dead:false,done:false,used:new Set(),coins:new Set(),ev:''}}
-function dashOrb(s){const cx=s.x+DB/2,cy=s.y+DB/2;for(const o of DLEVEL.objs){if(o.t!=='o'||s.used.has(o.i))continue;const ox=(o.x+.5)*DB;if(ox<cx-2*DB)continue;if(ox>cx+2*DB)break;if(Math.hypot(ox-cx,DGY-(o.y+.5)*DB-cy)<DB*1.05)return o}return null}
+  L.forEach((o,i)=>o.i=i);return{objs:L.sort((a,b)=>a.x-b.x),end:214,sp:4.8,km:70,from:'Šiauliai',to:'Telšiai',fin:'Atvykai į Telšius!',towns:[],pal:[[46,91,255],[138,43,226],[255,61,127],[255,120,40]]}})(),
+dash_sv:dParse({sp:5.2,end:298,km:215,from:'Šiauliai',to:'Vilnius',fin:'Atvykai į Vilnių!',towns:[[20,'Radviliškis'],[80,'Panevėžys'],[145,'Ukmergė']],pal:[[16,110,96],[20,90,170],[92,50,180],[190,40,110]],
+  map:'c15-16@3 s17-19 c18-20@3 s24-25 s30 s35-37 s43-44 s50-52 b58-59 b58-59@1 b60-73@2 s60-74 s62@3 h63@5.5 s67@3 s82-94 o83@1 o86@2.8 o89@1.5 o92@1.8 c99-100@2 s101-102 c106@2 s108-109 v113=5.8 p123 s125-137 b128-135@3 c129@6 s135@4 s141-143 s147-149 s153 c157@2 h160.7@2.5 s161-162 c163-164@2 s167-169 b174-176 b174-176@1 s176@2 s177-178 c177-179@5 b179-180 b179-180@1 b179-180@2 s180@3 s181-182 b183 b183@1 b183@2 b183@3 s184-187 c185-186@7 s193-203 o194@1.1 c196@5 o198@3.3 v207=6.4 c217-218@2 s221-222 c223-225@2 s228 p233 s235-248 b239-246@2 s243@3 c244@5 h247.1@5.5 s253-276 o256@1.4 o261@2.3 o266@2.8 o270@2.1 c270@5 c281@2 s282-283 c287-289@2'}),
+dash_tv:dParse({sp:5.6,end:429,km:285,from:'Telšiai',to:'Vilnius',fin:'Atvykai į Vilnių!',towns:[[65,'Kryžkalnis'],[185,'Kaunas'],[240,'Elektrėnai']],pal:[[120,20,50],[70,20,90],[20,24,60],[150,20,20]],
+  map:'b13-14 b13-14@1 b15-27@2 s15-28 s17-18@3 c22@5 b34 b34@1 s35-38 b39-41 s42-44 b45-46 b45-46@1 s47-48 b49-50 b49-50@1 b49-50@2 s50@3 s51-54 c51-53@6 s59-72 o60@1.5 o64@3.4 o68@3 c68@5 c78-80@2 s81-82 c84-86@2 p93 s95-107 b99-104@2 h101@5.5 s102@3 v110=6.4 b120-121 b120-121@1 b122-133@2 s122-134 c124-125@4 s130@3 c140-142@2 s143-144 c148-150@2 b157 b157@1 s158-161 c158-159@5 b162 s163-165 b166 b166@1 s167-168 s171-173 s177-178 s182-185 s190-193 b199-200 b199-200@1 b201-214@2 s201-216 c203@4 c207-208@4 c212@5 v220=5.2 p230 s232-242 b235-240@3 h237.6@6.5 s238@4 o242@2.8 b248 s249-250 c250-251@4 b251-252 b251-252@1 s252@2 s253-254 b255-256 b255-256@1 b255-256@2 s257-260 c257-259@6 s262-264 s268-269 b277-278 b279-289@1 s279-291 s281@2 s287@2 v295=6.8 s305-319 o306@2.1 c306@4 o309@1.8 c311@5 o313@2.4 o318@3.1 b326 b326@1 s327-328 b329 s330-332 b333-335 s335@1 s336-339 p343 s345-356 b348-352@2 s351@3 s361-369 o363@1.1 o366@1.1 c367@5 h367.5@3.1 s373-374 s381-382 s385-388 b392-393 b394-404@1 s394-407 s396@2 s399@2 s411-421 o414@2.6 o418@2.9 c420@4'})
+};
+/* lygis iš teksto: „s12-14 b20@1 v30=6.4“ – tipas, langeliai nuo–iki, @ aukštis, = greitis */
+function dParse(m){const L=[];m.map.trim().split(/\s+/).forEach(w=>{const[,t,a,b,y,v]=w.match(/^([a-z])([\d.]+)(?:-(\d+))?(?:@([\d.]+))?(?:=([\d.]+))?$/);for(let x=+a;x<=+(b||a);x++)L.push({t,x,y:+(y||0),v:+(v||0)})});L.sort((a,b)=>a.x-b.x).forEach((o,i)=>o.i=i);return{...m,objs:L}}
+function dashInit(L){return{L,sp:L.sp,x:0,y:DGY-DB,vy:0,ground:true,rot:0,buf:0,f:0,dead:false,done:false,used:new Set(),coins:new Set(),ev:''}}
+function dashOrb(s){const cx=s.x+DB/2,cy=s.y+DB/2;for(const o of s.L.objs){if(o.t!=='o'||s.used.has(o.i))continue;const ox=(o.x+.5)*DB;if(ox<cx-2*DB)continue;if(ox>cx+2*DB)break;if(Math.hypot(ox-cx,DGY-(o.y+.5)*DB-cy)<DB*1.05)return o}return null}
 function dashStep(s,tap,hold){
-  if(s.dead||s.done)return;s.f++;s.ev='';s.x+=DSP;if(tap)s.buf=6;
+  if(s.dead||s.done)return;s.f++;s.ev='';s.x+=s.sp;if(tap)s.buf=6;
   const pl=s.x+3,pr=s.x+DB-3;
   if(s.buf>0){const o=dashOrb(s);if(o){s.used.add(o.i);s.vy=-DJV;s.ground=false;s.buf=0;s.ev='orb'}}
   if((s.buf>0||hold)&&s.ground){s.vy=-DJV;s.ground=false;s.buf=0;s.ev='jump'}
   if(s.buf>0)s.buf--;
-  for(const o of DLEVEL.objs){if(o.x*DB>pr)break;if(o.t!=='p'||s.used.has(o.i)||(o.x+1)*DB<pl)continue;
+  for(const o of s.L.objs){if(o.x*DB>pr)break;if(o.t==='v'){if(s.x>=o.x*DB&&!s.used.has(o.i)){s.used.add(o.i);s.sp=o.v;s.ev=s.ev||'gate'}continue}if(o.t!=='p'||s.used.has(o.i)||(o.x+1)*DB<pl)continue;
     const c=s.x+DB/2;if(c>=o.x*DB&&c<=(o.x+1)*DB&&s.y+DB>=DGY-DB*.35){s.used.add(o.i);s.vy=-DPV;s.ground=false;s.ev='pad'}}
   const prevBottom=s.y+DB;
   if(!s.ground){s.vy=Math.min(s.vy+DG,16);s.y+=s.vy}
   if(s.y+DB>=DGY){s.y=DGY-DB;s.vy=0;s.ground=true}
   let support=s.y+DB>=DGY-.01;
-  for(const o of DLEVEL.objs){const bx=o.x*DB;if(bx>pr)break;if(bx+DB<pl)continue;
+  for(const o of s.L.objs){const bx=o.x*DB;if(bx>pr)break;if(bx+DB<pl)continue;
     if(o.t==='b'){const top=DGY-(o.y+1)*DB,bot=top+DB;
       if(s.y+DB<=top+.01){if(Math.abs(s.y+DB-top)<.6)support=true;continue}
       if(s.y>=bot-.01)continue;
       if(prevBottom<=top+6&&s.vy>=0){s.y=top-DB;s.vy=0;s.ground=true;support=true}else{s.dead=true;return}}
     else if(o.t==='s'){const top=DGY-(o.y+1)*DB;if(pr>bx+DB*.3&&pl<bx+DB*.7&&s.y+DB>top+DB*.42&&s.y<top+DB){s.dead=true;return}}
+    else if(o.t==='c'){const top=DGY-(o.y+1)*DB;if(pr>bx+DB*.3&&pl<bx+DB*.7&&s.y<top+DB*.58&&s.y+DB>top){s.dead=true;return}}
     else if(o.t==='h'&&!s.coins.has(o.i)){if(Math.hypot(bx+DB/2-(s.x+DB/2),DGY-(o.y+.5)*DB-(s.y+DB/2))<DB*.95){s.coins.add(o.i);s.ev='coin'}}}
   if(s.ground&&!support)s.ground=false;
   if(s.ground)s.rot=Math.round(s.rot/(Math.PI/2))*(Math.PI/2);else s.rot+=Math.PI/24;
-  if(s.x>=DLEVEL.end*DB)s.done=true}
-GFACT.dash=()=>{
+  if(s.x>=s.L.end*DB)s.done=true}
+function dashGame(L){
   let s,parts=[],att=0,hold=false,tapQ=false,acc=0,deadT=0,trailT=0;const g={score:0,over:false,auto:true,ownScore:true,drawOver:true,overDelay:600};
-  const PAL=[[46,91,255],[138,43,226],[255,61,127],[255,120,40]];
+  const PAL=L.pal;
   const bg=k=>{const f=Math.min(.999,Math.max(0,k))*(PAL.length-1),i=Math.floor(f),u=f-i,a=PAL[i],b=PAL[i+1];return a.map((v,j)=>Math.round(v+(b[j]-v)*u))};
-  g.reset=()=>{s=dashInit();att++;parts=[];g.score=0;g.over=false;g.done=false;g.result=null;deadT=0;acc=0;tapQ=false};
+  g.reset=()=>{s=dashInit(L);att++;parts=[];g.score=0;g.over=false;g.done=false;g.result=null;deadT=0;acc=0;tapQ=false};
   g.start=()=>{};g.tap=()=>{tapQ=true;hold=true};g.release=()=>{hold=false};
   const boom=(n,col,spd)=>{for(let i=0;i<n;i++){const a=Math.random()*7,v=1+Math.random()*spd;parts.push({x:s.x+DB/2,y:s.y+DB/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:30+Math.random()*25,c:col,z:3+Math.random()*5})}};
   const tick=dt=>{parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.15*dt;p.l-=dt});parts=parts.filter(p=>p.l>0)};
   g.update=dt=>{acc+=dt;
     while(acc>=1){acc-=1;dashStep(s,tapQ,hold);tapQ=false;
-      if(s.ev==='jump')sfx('jump');else if(s.ev==='orb'){sfx('pad');boom(8,'#F6BE4F',3)}else if(s.ev==='pad')sfx('pad');else if(s.ev==='coin'){sfx('coin');boom(12,'#FF5C8A',3)}
+      if(s.ev==='jump')sfx('jump');else if(s.ev==='orb'){sfx('pad');boom(8,'#F6BE4F',3)}else if(s.ev==='pad')sfx('pad');else if(s.ev==='gate'){sfx('pad');boom(10,'#fff',4)}else if(s.ev==='coin'){sfx('coin');boom(12,'#FF5C8A',3)}
       if(s.ground&&(trailT+=1)%3===0)parts.push({x:s.x+2,y:s.y+DB-4,vx:-1-Math.random(),vy:-Math.random()*1.2,l:16,c:'rgba(255,255,255,.7)',z:4});
       if(s.dead){boom(26,'#FF5C8A',5);sfx('die');g.over=true;break}
       if(s.done){g.done=true;g.over=true;sfx('win');hearts();break}}
-    g.score=s.done?100:Math.min(99,Math.floor(s.x/(DLEVEL.end*DB)*100));tick(dt)};
+    g.score=s.done?100:Math.min(99,Math.floor(s.x/(L.end*DB)*100));tick(dt)};
   g.idle=(dt)=>{deadT+=dt;tick(dt)};
   g.draw=(c,st)=>{
-    const k=s.x/(DLEVEL.end*DB),col=bg(k),cam=s.x-DPX;
+    const k=s.x/(L.end*DB),col=bg(k),cam=s.x-DPX;
     c.fillStyle=`rgb(${col})`;c.fillRect(0,0,GW,GH);
     c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=3;const sq=(cam*.25)%220;
     for(let i=-1;i<4;i++){c.strokeRect(i*220-sq+30,90,80,80);c.strokeRect(i*220-sq+130,230,110,110)}
@@ -966,13 +978,15 @@ GFACT.dash=()=>{
     c.fillStyle='rgba(255,255,255,.9)';c.fillRect(0,DGY-1,GW,3);
     // ženklai: Šiauliai, kilometrai, Telšiai
     const sign=(wx,txt,big)=>{const x=wx-cam;if(x<-120||x>GW+120)return;c.fillStyle='rgba(255,255,255,.85)';c.fillRect(x-2,DGY-58,4,58);rrect(c,x-(big?52:30),DGY-84,big?104:60,26,6);c.fillStyle=big?'#fff':'rgba(255,255,255,.92)';c.fill();c.font=`900 ${big?15:13}px Nunito,system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#24070F';c.fillText(txt,x,DGY-71)};
-    sign(2*DB,'Šiauliai',true);for(let km=10;km<70;km+=10)sign(DLEVEL.end*DB*km/70,km+' km');
-    const fx=DLEVEL.end*DB-cam;if(fx<GW+80){c.fillStyle='rgba(255,92,138,.85)';rrect(c,fx,DGY-170,46,170,23);c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();heart(c,fx+23,DGY-130,12,'#fff');
-      c.save();c.translate(fx+23,DGY-70);c.rotate(-Math.PI/2);c.font='900 16px Nunito,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('TELŠIAI',0,0);c.restore()}
+    sign(2*DB,L.from,true);const ks=L.km>100?25:10;for(let km=ks;km<L.km;km+=ks)if(!L.towns.some(([d])=>Math.abs(d-km)<9))sign(L.end*DB*km/L.km,km+' km');L.towns.forEach(([d,n])=>sign(L.end*DB*d/L.km,n,true));
+    const fx=L.end*DB-cam;if(fx<GW+80){c.fillStyle='rgba(255,92,138,.85)';rrect(c,fx,DGY-170,46,170,23);c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();heart(c,fx+23,DGY-130,12,'#fff');
+      c.save();c.translate(fx+23,DGY-70);c.rotate(-Math.PI/2);c.font='900 16px Nunito,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(L.to.toLocaleUpperCase('lt'),0,0);c.restore()}
     c.font='900 24px Nunito,system-ui,sans-serif';c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='rgba(255,255,255,.9)';c.fillText('Bandymas '+att,7*DB-cam,DGY-6*DB);
-    for(const o of DLEVEL.objs){const x=o.x*DB-cam;if(x<-DB*2)continue;if(x>GW+DB)break;const top=DGY-(o.y+1)*DB;
+    for(const o of L.objs){const x=o.x*DB-cam;if(x<-DB*2)continue;if(x>GW+DB)break;const top=DGY-(o.y+1)*DB;
       if(o.t==='b'){c.fillStyle='rgba(0,0,0,.6)';c.fillRect(x,top,DB,DB);c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(x+1,top+1,DB-2,DB-2);c.strokeStyle='rgba(255,255,255,.35)';c.strokeRect(x+6,top+6,DB-12,DB-12)}
       else if(o.t==='s'){c.beginPath();c.moveTo(x+2,top+DB);c.lineTo(x+DB/2,top+3);c.lineTo(x+DB-2,top+DB);c.closePath();c.fillStyle='#111';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()}
+      else if(o.t==='c'){c.beginPath();c.moveTo(x+2,top);c.lineTo(x+DB/2,top+DB-3);c.lineTo(x+DB-2,top);c.closePath();c.fillStyle='#111';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()}
+      else if(o.t==='v'){const n=o.v>=6.2?3:o.v>=5.4?2:1;c.strokeStyle=n>2?'#FF5C8A':n>1?'#FFE14D':'#7BE0FF';c.lineWidth=5;c.lineJoin='round';for(let i=0;i<n;i++){const vx=x+i*12;c.beginPath();c.moveTo(vx-6,DGY-120);c.lineTo(vx+10,DGY-64);c.lineTo(vx-6,DGY-8);c.stroke()}}
       else if(o.t==='p'){c.fillStyle='#FFE14D';c.beginPath();c.ellipse(x+DB/2,DGY-2,DB/2-2,7,0,Math.PI,0);c.fill();c.fillStyle='rgba(255,225,77,.25)';c.fillRect(x+4,DGY-40,DB-8,38)}
       else if(o.t==='o'){const cy=DGY-(o.y+.5)*DB,cx=x+DB/2,pulse=1+.12*Math.sin(s.f*.2);if(!s.used.has(o.i)){c.strokeStyle='#FFE14D';c.lineWidth=3;c.beginPath();c.arc(cx,cy,15*pulse,0,7);c.stroke()}
         c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,10,0,7);c.fill();c.strokeStyle='#2E5BFF';c.lineWidth=2;c.beginPath();c.arc(cx-12,cy,12,-.9,.9);c.stroke();c.strokeStyle='#F6BE4F';c.beginPath();c.arc(cx+12,cy,12,Math.PI-.9,Math.PI+.9);c.stroke();c.strokeStyle='#2E5BFF';c.beginPath();c.arc(cx,cy-13,10,.6,2.5);c.stroke()}
@@ -983,14 +997,15 @@ GFACT.dash=()=>{
     // HUD
     rrect(c,60,18,GW-120,10,5);c.fillStyle='rgba(255,255,255,.25)';c.fill();if(k>0){rrect(c,60,18,Math.max(10,(GW-120)*Math.min(1,k)),10,5);c.fillStyle='#fff';c.fill()}
     c.font='900 14px Nunito,system-ui,sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(g.score+'%',GW-54,23);
-    c.textAlign='right';c.fillText(Math.round(70*Math.min(1,k))+' km',54,23);
-    const hs=DLEVEL.objs.filter(o=>o.t==='h');hs.forEach((o,i)=>{heart(c,GW/2-24+i*24,48,7,s.coins.has(o.i)?'#FF5C8A':'rgba(255,255,255,.25)')});
+    c.textAlign='right';c.fillText(Math.round(L.km*Math.min(1,k))+' km',54,23);
+    const hs=L.objs.filter(o=>o.t==='h');hs.forEach((o,i)=>{heart(c,GW/2-24+i*24,48,7,s.coins.has(o.i)?'#FF5C8A':'rgba(255,255,255,.25)')});
     if(st==='over'&&g.done&&g.result&&deadT>30)donePanel(c,hs.filter(o=>s.coins.has(o.i)).length)};
-  function donePanel(c,got){c.fillStyle='rgba(0,0,0,.45)';c.fillRect(0,0,GW,GH);otext(c,'Atvykai į Telšius!',GW/2,170,34,'#FFE14D','#24070F',7);
+  function donePanel(c,got){c.fillStyle='rgba(0,0,0,.45)';c.fillRect(0,0,GW,GH);otext(c,L.fin,GW/2,170,34,'#FFE14D','#24070F',7);
     heart(c,GW/2,240,26,'#FF5C8A');c.lineWidth=3;c.strokeStyle='#fff';c.stroke();
     c.font='800 17px Nunito,system-ui,sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText(`Bandymų: ${att}   ·   Širdelių: ${got}/3`,GW/2,300);
     if(got<3){c.font='700 14px Nunito,system-ui,sans-serif';c.fillText('Kelyje dar liko paslėptų širdelių.',GW/2,326)}}
-  return g};
+  return g}
+Object.keys(DLEVELS).forEach(id=>GFACT[id]=()=>dashGame(DLEVELS[id]));
 
 /* 3. Širdelių lietus */
 GFACT.rush=()=>{
